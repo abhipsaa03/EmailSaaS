@@ -3,11 +3,12 @@ import type { Email } from '@/stores/emailStore';
 /** In dev, empty base uses Vite proxy (/api → backend). Set VITE_API_URL for a full URL override. */
 function getApiBase(): string {
   const explicit = import.meta.env.VITE_API_URL as string | undefined;
-  if (explicit != null && String(explicit).trim() !== '') {
-    return String(explicit).replace(/\/$/, '');
+
+  if (explicit && explicit.trim() !== '') {
+    return explicit.replace(/\/$/, '');
   }
-  if (import.meta.env.DEV) return '';
-  return 'http://localhost:5000';
+
+  return '';
 }
 
 const API_BASE = getApiBase();
